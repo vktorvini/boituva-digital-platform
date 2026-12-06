@@ -80,6 +80,7 @@ export default function Index() {
     ibge?.find((i) => i.indicador_nome.toLowerCase().includes("população"))?.valor_formatado || "62.000";
 
   const quickLinks = [
+    { title: "Painel do Secretário", href: "/painel-secretario", desc: "Pulso diário, PNCP e briefings" },
     { title: "Execução Financeira", href: "/execucao", desc: "Receitas, despesas e saldo" },
     { title: "Índice IEGM", href: "/painel/iegm-scorecard", desc: "Desempenho municipal TCE-SP" },
     { title: "Comparativo Regional", href: "/comparativo-regional", desc: "Benchmark Sorocaba" },

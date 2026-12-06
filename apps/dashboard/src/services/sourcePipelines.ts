@@ -145,8 +145,64 @@ export function fetchSiconfiSourceData() {
   return fetchSourceJson<SiconfiSourceData>("siconfi.json");
 }
 
+export interface SecretarioPncpItem {
+  numero_controle: string | null;
+  modalidade: string;
+  objeto: string | null;
+  valor_estimado: number | null;
+  data_publicacao: string | null;
+  data_encerramento: string | null;
+  situacao: string | null;
+  orgao: string | null;
+  link: string | null;
+}
+
+export interface SecretarioSourceData {
+  updated_at: string;
+  municipio: string;
+  codigo_ibge: string;
+  pncp: {
+    periodo_dias: number;
+    total_processos: number;
+    valor_total_estimado: number;
+    erros: string[];
+    itens: SecretarioPncpItem[];
+  };
+  tcesp: {
+    referencia: string;
+    ano: number;
+    mes: number;
+    qtd_despesas: number;
+    qtd_receitas: number;
+    total_despesas: number;
+    total_receitas: number;
+    erros: string[];
+  };
+  siconfi: {
+    exercicio: number;
+    bimestre: number;
+    total_linhas: number;
+    erros: string[];
+  };
+  ibge: {
+    codigo_ibge: string;
+    municipio: string;
+    regiao_imediata: string;
+    populacao_serie: Array<{ ano: string; populacao_estimada: string }>;
+    erros: string[];
+  };
+  briefings: {
+    matinal: string;
+    semanal: string;
+  };
+}
+
 export function fetchTcespSourceData() {
   return fetchSourceJson<TcespSourceData>("tcesp.json");
+}
+
+export function fetchSecretarioSourceData() {
+  return fetchSourceJson<SecretarioSourceData>("secretario.json");
 }
 
 export async function fetchExecFiscalSeries(): Promise<ExecFiscalRow[]> {

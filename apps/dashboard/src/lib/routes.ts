@@ -1,5 +1,6 @@
 export const routeTitles: Record<string, string> = {
   "/": "Visão Geral",
+  "/painel-secretario": "Painel do Secretário",
   "/execucao": "Execução Financeira",
   "/radar-gestao": "Radar de Gestão",
   "/ibge-municipio": "População (IBGE)",

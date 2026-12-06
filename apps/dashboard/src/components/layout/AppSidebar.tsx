@@ -8,6 +8,7 @@ import {
   Landmark,
   Radar,
   Vote,
+  Briefcase,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
@@ -26,7 +27,10 @@ import {
 const navGroups = [
   {
     label: "Principal",
-    items: [{ title: "Visão Geral", url: "/", icon: LayoutDashboard }],
+    items: [
+      { title: "Visão Geral", url: "/", icon: LayoutDashboard },
+      { title: "Painel do Secretário", url: "/painel-secretario", icon: Briefcase },
+    ],
   },
   {
     label: "Finanças & Desempenho",

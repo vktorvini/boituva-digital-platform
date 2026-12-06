@@ -13,6 +13,7 @@ import OperacionalContratos from "./pages/OperacionalContratos.tsx";
 import OperacionalFiscal from "./pages/OperacionalFiscal.tsx";
 import IegmScorecard from "./pages/IegmScorecard.tsx";
 import RadarGestao from "./pages/RadarGestao.tsx";
+import PainelSecretario from "./pages/PainelSecretario.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/painel-secretario" element={<PainelSecretario />} />
             <Route path="/execucao" element={<Execucao />} />
             <Route path="/radar-gestao" element={<RadarGestao />} />
             <Route path="/receita" element={<Navigate to="/execucao" replace />} />
